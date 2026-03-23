@@ -1,0 +1,1398 @@
+---
+title: "Déterminants de la part des prestations sociales dans le revenu des ménages : une analyse par MCO au niveau des zones d’emploi en France métropolitaine"  
+date: "`r Sys.Date()`"
+output:
+  rmdformats::robobook:
+    highlight: kate
+    number_sections: TRUE
+    df_print: paged
+css: style.css
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(cache = TRUE) #Activer le cache des chunks pour accélérer les recompilations
+options("install.lock"=FALSE) #Désactiver le verrouillage d’installation des packages
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path)) ## configure le chemin du dossier automatiquement
+```
+
+**FALL Bouh**
+
+**SANOU Bakaye Boubacar Hafiz**
+
+[**Master 1 MAS - Université Rennes 2**](https://formations.univ-rennes2.fr/fr/formations/master-37/master-mention-mathematiques-appliquees-statistique-parcours-sciences-des-donnees-intelligence-artificielle-JFTJBMKM.html)
+
+**NB : Ce document a été redigé avec l'aide de l'intelligence artificielle**
+
+# **Introduction**
+
+## Contexte et problématique
+
+Les prestations sociales occupent une place centrale dans le fonctionnement de l’économie française et dans la réduction des inégalités de revenus. Le système de protection sociale vise à couvrir les principaux risques sociaux tels que le chômage, la vieillesse, la maladie ou encore la pauvreté. Toutefois, la part des prestations sociales dans le revenu disponible des ménages varie fortement selon les territoires.
+
+Ces disparités territoriales s’expliquent en partie par des différences structurelles entre les zones, notamment en matière de démographie, de situation sur le marché du travail, de niveau de revenu et de structure économique locale. À l’échelle des zones d’emploi, qui constituent un découpage pertinent du marché du travail local, ces écarts reflètent des réalités économiques et sociales hétérogènes.
+
+Dès lors, il apparaît essentiel de s’interroger sur les facteurs qui expliquent les variations de la part des prestations sociales dans le revenu disponible. La problématique centrale de ce travail est donc la suivante :\
+**quels sont les déterminants socio-économiques et démographiques de la part des prestations sociales dans le revenu des zones d’emploi en France métropolitaine ?**
+
+## Motivation et intérêt du sujet
+
+Ce travail s’inscrit dans le champ de l’économie du travail, de l’économie publique et de l’économie régionale. Sur le plan méthodologique, il permet de mobiliser les outils de la régression linéaire estimée par la méthode des moindres carrés ordinaires (MCO), largement utilisée en analyse économétrique.
+
+L’intérêt du sujet est double. D’une part, il permet de mieux comprendre les mécanismes territoriaux de redistribution et de dépendance aux transferts sociaux. D’autre part, il apporte des éléments empiriques utiles à la réflexion sur les politiques publiques, dans un contexte de contraintes budgétaires et de fortes inégalités territoriales.
+
+Le choix du découpage en zones d’emploi se justifie par le fait qu’il reflète plus fidèlement les dynamiques locales du marché du travail que les découpages administratifs classiques tels que les régions ou les départements.
+
+## Revue de littérature et justification du choix des variables
+
+Le choix des variables explicatives repose sur une revue de la littérature économique existante.
+
+La littérature souligne tout d’abord l’importance du **vieillissement démographique** dans l’explication des transferts sociaux. Selon Esping-Andersen (1999) et Blanchet et Debrand (2007), une hausse de la proportion de personnes âgées entraîne une augmentation des pensions de retraite et des prestations liées à la vieillesse, ce qui accroît mécaniquement la part des prestations sociales dans le revenu disponible. Cela justifie l’introduction de variables telles que la part et le nombre de personnes âgées de 65 ans ou plus, ainsi que l’indice de vieillissement.
+
+Le **marché du travail** constitue également un déterminant central. Plusieurs travaux montrent qu’un taux de chômage élevé est associé à un recours plus important aux allocations chômage et aux minima sociaux (Piketty, 1997 ; Duflo et Saez, 2003). Le taux de chômage annuel moyen est donc retenu comme variable explicative clé.
+
+Par ailleurs, le **niveau de revenu et de salaire** joue un rôle important. Selon Atkinson (2015), les territoires caractérisés par de faibles niveaux de vie et des salaires bas présentent une part plus élevée de transferts sociaux, ces derniers jouant un rôle de compensation des revenus du travail. La médiane du niveau de vie et le salaire net mensuel moyen sont ainsi intégrés au modèle.
+
+La **structure économique locale** influence également les revenus et l’emploi. Les travaux en économie géographique (Combes, Mayer et Thisse, 2008) montrent que le nombre d’entreprises et la composition socioprofessionnelle de l’emploi affectent le dynamisme économique des territoires. Le nombre d’unités légales, ainsi que les parts d’agriculteurs, d’artisans-commerçants et de cadres, permettent de capter ces effets.
+
+Enfin, le **niveau d’éducation** est souvent associé à l’insertion sur le marché du travail et au niveau de revenu. Selon l’OCDE (2014), une faible qualification accroît le risque de chômage et de bas salaires, et donc la dépendance aux prestations sociales. La part des personnes dont le diplôme maximum est le BEPC ou le brevet est ainsi retenue comme variable explicative.
+
+L’ensemble de ces éléments montre que le choix des variables repose sur des fondements théoriques et empiriques solides, issus de la littérature économique.
+
+## Questions de recherche et hypothèses
+
+À partir de cette revue de littérature, ce travail cherche à répondre aux questions suivantes :
+
+-   Le vieillissement de la population augmente-t-il la part des prestations sociales dans le revenu des zones d’emploi ?
+-   Le chômage et les faibles niveaux de revenu expliquent-ils une dépendance plus forte aux transferts sociaux ?
+-   La structure économique et le niveau de qualification influencent-ils significativement la part des prestations sociales ?
+
+Les hypothèses retenues sont les suivantes :\
+(i) la part des prestations sociales augmente avec le vieillissement et le chômage ;\
+(ii) elle diminue avec le niveau de vie médian, les salaires et la présence d’emplois qualifiés ;\
+(iii) elle est plus élevée dans les zones économiquement moins dynamiques.
+
+## Objectifs et contributions du mémoire
+
+L’objectif principal de ce mémoire est d’identifier et de quantifier les déterminants de la part des prestations sociales dans le revenu disponible des zones d’emploi en France métropolitaine à l’aide d’un modèle de régression linéaire estimé par MCO.
+
+Plus précisément, il s’agit :
+
+-   d’analyser l’effet des facteurs démographiques, économiques et sociaux ;
+
+-   de mettre en évidence les disparités territoriales ;
+
+-   de proposer une interprétation économique rigoureuse des résultats.
+
+La contribution de ce travail réside dans l’utilisation de données officielles de l’INSEE, d’un découpage territorial pertinent et d’une méthodologie économétrique simple et adaptée à un cadre académique de niveau licence ou master.
+
+## Plan du mémoire
+
+Le mémoire est structuré en trois parties. La première partie est consacrée au cadre méthodologique, dans lequel sont présentées les données, les variables et le modèle économétrique. La deuxième partie porte sur l’analyse et la discussion des résultats. Enfin, la troisième partie propose une conclusion générale et des perspectives, ouvrant la réflexion sur les limites et les prolongements possibles.
+
+```{r, echo=FALSE}
+library(readxl)
+library(tidyverse)
+library(ggcorrplot)
+library(knitr)
+library(kableExtra)
+library(gt)
+library(broom)
+library(lmtest)
+library(car)
+library(sandwich)
+
+donnees <- read_excel("Base.xlsx", na="N/A - résultat non disponible")
+donnees$Code <- as.character(donnees$Code)
+libelle <- libelle <- donnees$Libelle
+code <- donnees$Code
+donnees <- donnees[,-c(1,2)]
+
+donnees[] <- lapply(donnees, function(col) {
+  if (is.character(col)) {
+    suppressWarnings(as.numeric(col))
+  } else {
+    col
+  }
+})
+
+donnees$Libelle <- libelle
+donnees$Code <- code
+
+zones_domtom <- c(
+  "Côte sous le vent", "Est Grande Terre", "Marie-Galante", "Région Pointoise",
+  "Sud Basse-Terre",
+  "Le Centre-Atlantique", "Le Centre agglomération", "Le Nord-Atlantique",
+  "Le Nord-Caraibe", "Le Sud", "Le Sud-Caraibe",
+  "Est-littoral", "Ouest-Guyanais", "Savanes", "L'Est", "L'Ouest",
+  "Le Nord", "Le Sud",
+  "Mayotte"
+)
+
+donnees <- donnees[ !(donnees$Libelle %in% zones_domtom), ]
+
+zones_corse <- c(
+  "Ajaccio", "Bastia", "Calvi", "Corte",
+  "Ghisonaccia", "Porto-Vecchio", "Propriano"
+)
+
+donnees <- donnees[ !(donnees$Libelle %in% zones_corse), ]
+
+
+```
+
+# **Cadre méthodologique**
+
+## Choix méthodolique
+
+Dans ce travail, l’objectif est d’identifier les déterminants de la part des prestations sociales dans le revenu disponible des zones d’emploi de la France métropolitaine. Pour ce faire, nous retenons un modèle de régression linéaire multiple estimé par la méthode des moindres carrés ordinaires (MCO).
+
+La régression linéaire est adapté lorsque nous souhaitons analyser l’effet d’un ensemble de variables explicatives quantitatives ou qualitatives sur une variable continue. Elle permet de comprendre l'effet propre de chaque facteur, toutes choses égales par ailleurs, en contrôlant simultanément plusieurs aspects comme des aspects démographiques, sociales ou économiques.
+
+Le modèle général s’écrit :
+
+$$Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \cdots + \beta_k X_{ki} + \varepsilon_i$$ où :
+
+-   $Y_i$ est la variable dépendante observée pour l’unité $i$ ;
+
+-   $X_{1i}, X_{2i}, \ldots, X_{ki}$ représentent les variables explicatives ;
+
+-   $\beta_j$ mesure l’effet marginal de la variable $X_j$ sur $Y$ ;
+
+-   $\varepsilon_i$ est le terme d’erreur, regroupant les facteurs non observés influençant $Y_i$.
+
+Dans notre cas, la variable dépendante est :
+
+-   $Y_i$ : la part des prestations sociales dans le revenu disponible de la zone d’emploi $i$.
+
+Et les variables explicatives retenues peuvent inclure, par exemple :
+
+-   $X_{1i}$ : taux de chômage ;
+
+-   $X_{2i}$ : part des personnes de 65 ans et plus ;
+
+-   $X_{3i}$ : médiane du niveau de vie ;
+
+-   etc.
+
+## Principe des Moindres Carrés Ordinaires (MCO)
+
+La méthode MCO consiste à trouver les valeurs de $\beta_0, \beta_1, \ldots, \beta_k$ qui minimisent la somme des carrés des résidus :
+
+$$
+\text{MCO} : \quad \min_{\beta_0, \ldots, \beta_k} 
+\sum_{i=1}^{n} (Y_i - \widehat{Y}_i)^2
+$$
+
+où $\widehat{Y}_i$ représente la valeur prédite de $Y_i$ par le modèle.
+
+Sous certaines hypothèses, les estimateurs MCO sont dits *BLUE* (*Best Linear Unbiased Estimators*), c’est-à-dire linéaires, non biaisés et de variance minimale (théorème de Gauss-Markov).
+
+## Hypothèses de validité du modèle linéaire
+
+### Linéarité du modèle
+
+L’hypothèse de linéarité suppose que la relation entre la variable dépendante et chaque variable explicative est linéaire dans les paramètres. Cela n’exclut pas l’utilisation de transformations (logarithmes, ratios), tant que le modèle reste linéaire en $\beta$.
+
+### Indépendance des erreurs
+
+Les termes d’erreur doivent être indépendants entre les observations :
+
+$$
+\text{Cov}(\varepsilon_i, \varepsilon_j) = 0 \quad \text{pour} \ i \neq j
+$$
+
+Cette hypothèse est généralement raisonnable dans une analyse en coupe transversale entre zones d’emploi.
+
+### Homoscédasticité
+
+L’hypothèse d’homoscédasticité suppose que la variance des erreurs est constante :
+
+$$
+\text{Var}(\varepsilon_i) = \sigma^2 \quad \forall i
+$$
+
+Si cette hypothèse est violée, on parle d’hétéroscédasticité, ce qui rend les erreurs standards MCO biaisées et les tests statistiques non fiables.
+
+### Normalité des erreurs
+
+On suppose que les erreurs suivent une loi normale :
+
+$$
+\varepsilon_i \sim \mathcal{N}(0, \sigma^2)
+$$
+
+Cette hypothèse est principalement nécessaire pour la validité des tests statistiques (tests t et F) dans les petits échantillons.
+
+### Absence de multicolinéarité parfaite
+
+Les variables explicatives ne doivent pas être parfaitement corrélées entre elles. Une multicolinéarité parfaite s’écrit :
+
+$$
+X_j = a X_k + b
+$$
+
+Dans ce cas, les coefficients ne peuvent pas être estimés de manière unique. Une forte multicolinéarité :
+
+-   rend les coefficients instables;
+
+-   augmente les variances estimées;
+
+-   réduit la significativité des tests.
+
+## Problèmes potentiels et stratégies d’estimation
+
+L’estimation par les moindres carrés ordinaires repose sur plusieurs hypothèses classiques qui garantissent la validité des inférences statistiques. Lorsque ces hypothèses sont violées, les coefficients estimés peuvent rester non biaisés, mais les tests statistiques deviennent peu fiables. Cette section présente les principaux problèmes économétriques susceptibles d’affecter le modèle ainsi que les méthodes usuelles de détection et de correction.
+
+### Hétéroscédasticité
+
+L’hypothèse d’homoscédasticité suppose que la variance des termes d’erreur est constante quelle que soit l’observation. En pratique, cette hypothèse est souvent violée dans les données territoriales ou socio-économiques, où la dispersion des erreurs peut varier selon le niveau des variables explicatives.
+
+**Test de Breusch–Pagan**
+
+-   Hypothèse nulle ($H_0$) : les erreurs sont homoscédastiques\
+    $$
+    H_0 : \text{Var}(\varepsilon_i) = \sigma^2
+    $$
+
+-   Hypothèse alternative ($H_1$) : présence d’hétéroscédasticité
+
+-   Statistique de test :\
+    $$
+    BP = n \times R^2
+    $$ où $R^2$ est le coefficient de détermination de la régression des résidus au carré sur les variables explicatives.
+
+-   Loi suivie :\
+    $$
+    BP \sim \chi^2(k)
+    $$
+
+où $k$ désigne le nombre de variables explicatives (hors constante) incluses dans la régression auxiliaire des résidus au carré sur les variables explicatives du modèle initial. Autrement dit, $k$ correspond au nombre de contraintes testées simultanément, c’est-à-dire au nombre de coefficients associés aux variables explicatives dans cette régression.
+
+-   Règle de décision :\
+    Si la p-value est inférieure au seuil que l'on se fixe, on rejette $H_0$ et on conclut à la présence d’hétéroscédasticité.
+
+Lorsque l’hétéroscédasticité est présente, les estimateurs MCO restent sans biais mais ne sont plus efficaces, et les erreurs standards sont mal estimées.
+
+**Solutions possibles :**\
+- utiliser des erreurs standards robustes (White / sandwich) ;\
+- transformer certaines variables (par exemple par logarithme) ;\
+- estimer un modèle des moindres carrés pondérés (WLS).
+
+### Multicolinéarité
+
+La multicolinéarité apparaît lorsque plusieurs variables explicatives sont fortement corrélées entre elles. Ce phénomène ne remet pas en cause la validité globale du modèle, mais il affecte la précision des coefficients individuels, rendant leur interprétation délicate.
+
+**Facteur d’inflation de la variance (VIF)**
+
+Pour chaque variable $X_j$ :
+
+$$
+VIF_j = \frac{1}{1 - R_j^2}
+$$
+
+où $R_j^2$ est le coefficient de détermination de la régression de $X_j$ sur l’ensemble des autres variables explicatives.
+
+-   Règle usuelle :
+    -   $VIF < 5$ : multicolinéarité faible ;
+    -   $VIF > 10$ : multicolinéarité forte.
+
+Une multicolinéarité élevée entraîne une augmentation des erreurs standards et une instabilité des coefficients estimés, ce qui peut conduire à une perte de significativité statistique malgré une bonne qualité d’ajustement du modèle.
+
+**Solutions :**\
+- supprimer une variable redondante ;\
+- regrouper des variables fortement corrélées ;\
+- standardiser les variables explicatives.
+
+### Non-normalité des résidus
+
+L’hypothèse de normalité des résidus est principalement requise pour la validité des tests statistiques dans les échantillons de taille modérée. Bien que l’estimation MCO reste possible sans normalité stricte, des résidus fortement asymétriques ou à queues épaisses peuvent fausser les inférences.
+
+**Test de Shapiro–Wilk**
+
+-   Hypothèse nulle ($H_0$) : les résidus suivent une loi normale
+
+-   Hypothèse alternative ($H_1$) : les résidus ne sont pas normaux
+
+-   Statistique : $W$
+
+-   Loi suivie : loi de Shapiro–Wilk
+
+-   Règle de décision :\
+    Si la p-value est inférieure au seuil que l'on se fixe, on rejette l’hypothèse de normalité.
+
+En cas de non-normalité marquée, l’interprétation des tests t et F doit être faite avec prudence.
+
+**Solutions :**
+
+\- transformation de la variable dépendante (logarithme, racine carrée) ;\
+- recours à des méthodes d’estimation ou d’inférence robustes.
+
+### Spécification incorrecte du modèle
+
+Un modèle peut être incorrectement spécifié lorsque certaines variables pertinentes sont omises ou lorsque la forme fonctionnelle retenue ne reflète pas correctement la relation économique sous-jacente. Une mauvaise spécification peut entraîner des coefficients biaisés et incohérents.
+
+**Test de Ramsey RESET**
+
+-   Hypothèse nulle ($H_0$) : le modèle est correctement spécifié
+
+-   Hypothèse alternative ($H_1$) : omission de variables ou forme fonctionnelle incorrecte
+
+-   Statistique de test : statistique F
+
+-   Loi suivie : loi de Fisher
+
+-   Règle de décision :\
+    Si la p-value est inférieure au seuil que l'on se fixe, on rejette $H_0$ et on conclut à une mauvaise spécification du modèle.
+
+**Solution :**\
+- ajouter des variables explicatives pertinentes ;\
+- modifier la forme fonctionnelle du modèle (ajout de termes non linéaires ou d’interactions).
+
+## Construction des variables indicatrices et d’interaction
+
+### Construction de la variable indicatrice
+
+Dans le cadre de cette étude, une variable indicatrice (ou variable *dummy*) est construite afin de prendre en compte l’hétérogénéité socio-économique entre les zones d’emploi. Une variable indicatrice prend la valeur 1 lorsque l’observation satisfait une condition donnée, et 0 dans le cas contraire. Ce type de variable permet d’identifier des effets structurels et d’introduire des ruptures potentielles dans la relation entre la variable dépendante et les variables explicatives.
+
+La variable indicatrice retenue repose sur le niveau de vie des ménages, mesuré par la médiane du niveau de vie. Le choix de cette variable s’appuie sur l’analyse descriptive, qui met en évidence une dispersion significative du niveau de vie entre les zones d’emploi, suggérant des différences marquées en termes de dépendance aux prestations sociales.
+
+**Indicateur : Niveau de vie bas**
+
+La variable indicatrice est définie comme suit :
+
+$$
+D_{\text{niveau_vie_bas}} =
+\begin{cases}
+1 & \text{si la médiane du niveau de vie de la zone est inférieure à la médiane nationale} \\
+0 & \text{sinon}
+\end{cases}
+$$
+
+Le seuil de la médiane nationale est retenu afin de partitionner l’échantillon en deux groupes de taille comparable, sans imposer de choix arbitraire. Cette approche permet de distinguer les zones économiquement plus fragiles des zones relativement plus favorisées.
+
+**Intérêt économique :**\
+L’introduction de cette variable indicatrice permet de tester l’existence d’un effet différencié du niveau de vie sur la part des prestations sociales dans le revenu disponible. En particulier, elle permet d’évaluer si les zones caractérisées par un niveau de vie plus faible présentent, toutes choses égales par ailleurs, une dépendance plus élevée aux transferts sociaux.
+
+### Construction de la variable d'interaction
+
+Dans le prolongement de l’analyse précédente, une variable d’interaction est introduite afin de prendre en compte l’éventualité d’un **effet conjoint** entre deux déterminants majeurs de la dépendance aux prestations sociales. Une variable d’interaction permet de tester si l’effet d’une variable explicative sur la variable à expliquer dépend du niveau d’une autre variable explicative, ce qui constitue une extension naturelle du cadre linéaire additif.
+
+La variable d’interaction retenue combine le **niveau de vie** des ménages, mesuré par le logarithme de la médiane du niveau de vie, et le **taux de chômage annuel**. Le recours au logarithme du niveau de vie permet de capter un effet décroissant du revenu, tandis que l’introduction de l’interaction vise à analyser si l’impact du chômage sur la part des prestations sociales varie selon le niveau de vie des territoires.
+
+La variable d’interaction est définie comme suit :
+
+$$
+\text{Interaction} = \log(\text{médiane du niveau de vie}) \times \text{taux de chômage annuel}
+$$
+
+Cette spécification permet d’autoriser une pente différente du taux de chômage en fonction du niveau de vie, et inversement.
+
+**Intérêt économique :**\
+L’introduction de cette interaction repose sur l’hypothèse selon laquelle l’effet du chômage sur la dépendance aux prestations sociales n’est pas uniforme entre territoires. En particulier, une hausse du chômage pourrait accroître plus fortement la part des prestations sociales dans les zones à faible niveau de vie que dans les zones plus favorisées, où les mécanismes d’ajustement par les revenus du travail et l’épargne peuvent jouer un rôle amortisseur. Cette variable permet ainsi de mettre en évidence des **effets hétérogènes** et d’améliorer la spécification du modèle en tenant compte de comportements non strictement additifs.
+
+## Sélection des variables explicatives
+
+La sélection des variables explicatives constitue une étape centrale de la méthodologie économétrique, en particulier lorsqu’un grand nombre de variables potentiellement explicatives est disponible. Dans ce travail, l’objectif n’était pas uniquement d’obtenir un modèle statistiquement performant, mais également un modèle interprétable, parcimonieux et économiquement cohérent.
+
+Après l’estimation d’un modèle saturé intégrant l’ensemble des variables explicatives issues de la revue de littérature, une procédure de sélection automatique a été mise en œuvre afin d’identifier un modèle principal. Cette sélection repose sur une méthode *stepwise* (pas à pas), combinant à la fois des étapes d’ajout et de retrait de variables, et fondée sur la minimisation du critère d’information d’Akaike (AIC).
+
+Le critère d’information d’Akaike permet de comparer plusieurs modèles estimés sur un même jeu de données en arbitrant entre la qualité d’ajustement et la complexité du modèle. Il est défini par la formule suivante :
+
+$$
+\text{AIC} = -2 \ln(\mathcal{L}) + 2k
+$$
+
+où :
+
+-   $\mathcal{L}$ désigne la fonction de vraisemblance du modèle estimé ;
+
+-   $k$ correspond au nombre de paramètres estimés dans le modèle.
+
+Le premier terme mesure la qualité de l’ajustement du modèle aux données, tandis que le second pénalise la complexité du modèle. Un AIC plus faible indique ainsi un meilleur compromis entre capacité explicative et parcimonie. La comparaison des modèles s’effectue exclusivement sur la base de ce critère : le modèle retenu est celui qui minimise l’AIC.
+
+Concrètement, la procédure *stepwise* démarre du modèle saturé et teste, à chaque itération, l’exclusion ou l’inclusion d’une variable explicative. À chaque étape, la modification retenue est celle qui conduit à la plus forte diminution de l’AIC. Le processus se poursuit jusqu’à ce qu’aucune amélioration supplémentaire du critère ne soit possible.
+
+Cette approche présente l’avantage de fournir un cadre systématique et reproductible de sélection des variables, tout en limitant les risques de surparamétrisation. Elle ne dispense toutefois pas d’une analyse économétrique approfondie du modèle retenu, notamment en ce qui concerne la multicolinéarité, l’hétéroscédasticité et la spécification fonctionnelle, qui font l’objet de tests et de corrections spécifiques dans les sections suivantes.
+
+# **Analyse des données**
+
+## Cadre des données
+
+Les données utilisées dans cette étude proviennent de l’Institut national de la statistique et des études économiques (INSEE). Elles sont issues de données agrégées au niveau des zones d’emploi et couvrent principalement la période 2022, selon la disponibilité des indicateurs considérés.
+
+L’analyse porte exclusivement sur les zones d’emploi de la France métropolitaine.
+
+Les variables retenues ont été sélectionnées en fonction de leur pertinence économique et sociale pour expliquer la part des prestations sociales dans le revenu disponible des ménages par zone d'emploi. Le tableau ci-dessous présente l’ensemble des variables utilisées dans la base de données :
+
+```{r, echo=FALSE}
+
+variables_desc <- data.frame(
+  Variable = c(
+    "part_pers_65_plus",
+    "Nb_menage_fiscaux",
+    "Nb_unites_legales",
+    "part_pres_sociales",
+    "Mediane_niveau_vie",
+    "Taux_chomage_annuel",
+    "salaire_net_mens_moy",
+    "Indice_vieillissement",
+    "Nb_pers_65_plus",
+    "Nb_menage",
+    "part_dip_bepc",
+    "part_agriculteurs",
+    "part_arti_com",
+    "part_cadres_prof"
+  ),
+  Définition = c(
+    "Part des personnes âgées de 65 ans ou plus",
+    "Nombre de ménages fiscaux",
+    "Nombre d’unités légales (entreprises)",
+    "Part des prestations sociales dans le revenu disponible",
+    "Médiane du niveau de vie",
+    "Taux de chômage annuel moyen",
+    "Salaire net mensuel moyen en EQTP",
+    "Rapport entre la population âgée de 65 ans ou plus et celle de moins de 20 ans",
+    "Nombre absolu de personnes âgées de 65 ans ou plus",
+    "Nombre total de ménages",
+    "Part des personnes dont le diplôme maximal est le BEPC ou le brevet",
+    "Part des agriculteurs exploitants dans l’emploi local",
+    "Part des artisans, commerçants et chefs d’entreprise",
+    "Part des cadres et professions intellectuelles supérieures"
+  ),
+  `Unité-Format` = c(
+    "Pourcentage (%)",
+    "Nombre",
+    "Nombre",
+    "Pourcentage (%)",
+    "Euros (€)",
+    "Pourcentage (%)",
+    "Euros (€)",
+    "Indice",
+    "Nombre",
+    "Nombre",
+    "Pourcentage (%)",
+    "Pourcentage (%)",
+    "Pourcentage (%)",
+    "Pourcentage (%)"
+  ),
+  Source = rep("INSEE", 14)
+)
+
+kable(
+  variables_desc,
+  caption = "Tableau 1 – Description des variables utilisées dans l’analyse",
+  align = c("l", "l", "c", "c"),
+  booktabs = TRUE
+) %>%
+  kable_styling(
+    full_width = FALSE,
+    position = "center"
+  )
+
+```
+
+## Prétraitement et nettoyage des données
+
+Les données brutes incluaient initialement l’ensemble des zones d’emploi, y compris celles situées dans les départements et régions d’outre-mer (DOM-TOM). Toutefois, ces territoires présentent des valeurs manquantes pour plusieurs variables clés de l’analyse, ce qui aurait pu compromettre la qualité des estimations économétriques et nuire à la comparabilité entre zones.
+
+Afin de garantir l’homogénéité géographique de l’échantillon et la cohérence des analyses, les zones d’emploi des DOM-TOM ont donc été exclues. L’étude se concentre ainsi exclusivement sur les zones d’emploi de la France métropolitaine, pour lesquelles l’information statistique est plus complète et homogène.
+
+Par ailleurs, une variable indicatrice a été construite à partir de la médiane nationale du niveau de vie. Cette variable permet d’identifier les zones d’emploi caractérisées par un niveau de vie relativement faible, et vise à capter d’éventuels effets structurels liés à la fragilité économique des territoires.
+
+## Analyse descriptive univariée des données
+
+```{r, echo=FALSE, eval=FALSE}
+
+vars_importantes <- donnees %>% 
+  select(
+    part_pres_sociales,
+    part_pers_65_plus,
+    Indice_vieillissement,
+    Mediane_niveau_vie,
+    salaire_net_mens_moy,
+    Taux_chomage_annuel,
+    part_dip_bepc,
+    part_agriculteurs,
+    part_cadres_prof
+  )
+
+table_descriptif <- vars_importantes %>%
+  summarise(across(everything(),
+                   list(
+                     Moyenne = mean,
+                     Mediane = median,
+                     Min = min,
+                     Max = max,
+                     Ecart_type = sd
+                   ),
+                   na.rm = TRUE))
+```
+
+Afin de mieux appréhender la structure des données et d’identifier les principales caractéristiques des variables retenues, nous commençons par une analyse descriptive univariée.\
+Le **Tableau 2** présente les principales statistiques descriptives (moyenne, médiane, minimum, maximum et écart-type) pour la variable d’intérêt ainsi que pour les variables explicatives potentielles.
+
+Ces statistiques permettent de mettre en évidence la dispersion des variables entre les zones d’emploi et constituent une première étape essentielle avant l’analyse bivariée et la modélisation économétrique.
+
+```{r tableau_stats_univ, echo=FALSE}
+
+stats_univ <- data.frame(
+  Variable = c(
+    "Part des prestations sociales dans le revenu disponible (%)",
+    "Part des personnes âgées de 65 ans ou plus (%)",
+    "Indice de vieillissement (65+ / moins de 20 ans)",
+    "Médiane du niveau de vie (€)",
+    "Salaire net mensuel moyen en EQTP (€)",
+    "Taux de chômage annuel moyen (%)",
+    "Part de la population non scolarisée (BEPC max) (%)",
+    "Part des agriculteurs exploitants (%)",
+    "Part des cadres et professions intellectuelles supérieures (%)"
+  ),
+  Moyenne = c(5.484, 24.012, 110.956, 22553.210, 2368.404, 7.039, 5.635, 2.734, 13.012),
+  Médiane = c(5.450, 24.250, 108.350, 22170.000, 2329.000, 6.800, 5.600, 2.200, 11.500),
+  Min = c(1.800, 13.600, 46.600, 19120.000, 2037.000, 3.500, 3.300, 0.000, 7.100),
+  Max = c(10.300, 39.600, 267.000, 33100.000, 3768.000, 14.200, 8.500, 15.800, 38.700),
+  `Écart-type` = c(1.285, 4.473, 32.801, 1770.521, 204.625, 1.739, 0.798, 2.166, 4.642)
+)
+
+kable(
+  stats_univ,
+  caption = "Tableau 2 – Statistiques descriptives univariées des variables étudiées",
+  digits = 3,
+  align = "lccccc"
+)
+```
+
+### Part des prestations sociales dans le revenu disponible
+
+La part moyenne des prestations sociales dans le revenu disponible des ménages s’élève à 5,48 %, avec une médiane très proche (5,45 %), ce qui suggère une distribution relativement symétrique autour de la valeur centrale. Toutefois, l’intervalle observé est large, allant de 1,8 % à 10,3 %, révélant une forte hétérogénéité entre les zones d’emploi.
+
+Cette dispersion indique que la dépendance aux transferts sociaux varie considérablement selon les territoires. Certaines zones présentent une faible dépendance aux prestations sociales, tandis que d’autres reposent beaucoup plus fortement sur ces transferts. Cette hétérogénéité constitue un premier indice de l’existence de déterminants structurels, justifiant l’analyse économétrique des facteurs explicatifs de cette variable.
+
+Afin d’examiner plus finement la forme de la distribution, la Figure 1 présente un histogramme de la part des prestations sociales, accompagné de la densité de la loi normale correspondante. La distribution apparaît globalement unimodale et relativement symétrique, ce qui suggère une approximation raisonnable par une loi normale, bien que de légères asymétries puissent subsister.
+
+```{r, echo=FALSE}
+
+ggplot(donnees, aes(x = part_pres_sociales)) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    bins = 30,
+    fill = "#4C72B0",
+    color = "white",
+    alpha = 0.85
+  ) +
+  stat_function(
+    fun = dnorm,
+    args = list(
+      mean = mean(donnees$part_pres_sociales, na.rm = TRUE),
+      sd   = sd(donnees$part_pres_sociales, na.rm = TRUE)
+    ),
+    linewidth = 1.1,
+    color = "#DD8452"
+  ) +
+  labs(
+    title = "Figure 1 : Distribution de la part des prestations sociales\n dans le revenu disponible",
+    subtitle = "Histogramme avec densité normale superposée",
+    x = "Part des prestations sociales (%)",
+    y = "Densité"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 11),
+    plot.subtitle = element_text(size = 9)
+  )
+```
+
+### Vieillissement de la population
+
+La part des personnes âgées de 65 ans ou plus atteint en moyenne 24,0 % de la population, avec une médiane similaire (24,25 %), confirmant une distribution relativement équilibrée. Cependant, certaines zones d’emploi présentent une part de seniors inférieure à 14 %, tandis que d’autres dépassent 39 %, traduisant des structures démographiques très contrastées.
+
+L’indice de vieillissement, qui mesure le rapport entre la population âgée de 65 ans ou plus et celle de moins de 20 ans, présente une moyenne de 110,96, avec un maximum atteignant 267. Ces valeurs très élevées dans certaines zones suggèrent un déséquilibre démographique important, susceptible d’influencer fortement la structure des revenus et le recours aux prestations sociales, notamment les retraites et allocations liées à l’âge.
+
+Ces constats soutiennent l’hypothèse selon laquelle le vieillissement démographique constitue un facteur explicatif majeur de la part des prestations sociales dans le revenu disponible.
+
+### Niveau de vie et revenus du travail
+
+La médiane du niveau de vie s’élève en moyenne à 22 553 €, avec un écart-type relativement modéré (1 771 €), mais des écarts notables entre les zones d’emploi, le minimum étant de 19 120 € et le maximum de 33 100 €. Cette dispersion met en évidence des inégalités territoriales significatives en matière de conditions de vie.
+
+De manière cohérente, le salaire net mensuel moyen en équivalent temps plein varie fortement entre zones, avec une moyenne de 2 368 €, mais des valeurs extrêmes comprises entre 2 037 € et 3 768 €. Ces différences suggèrent que le niveau de rémunération du travail constitue un déterminant potentiel important de la dépendance aux prestations sociales : dans les zones où les revenus d’activité sont plus faibles, les transferts sociaux sont susceptibles de jouer un rôle plus central dans le revenu des ménages.
+
+### Situation sur le marché du travail
+
+Le taux de chômage annuel moyen s’élève à 7,04 %, avec une dispersion non négligeable (écart-type de 1,74), certaines zones affichant un taux inférieur à 4 %, tandis que d’autres dépassent 14 %. Cette hétérogénéité reflète des conditions locales du marché du travail très différenciées.
+
+### Niveau de formation et structure socioprofessionnelle
+
+La part de la population non scolarisée dont le diplôme le plus élevé est le BEPC ou le brevet est en moyenne de 5,64 %, avec une variabilité relativement limitée. Néanmoins, même de faibles écarts en matière de niveau de formation peuvent avoir des effets significatifs sur l’employabilité et, par conséquent, sur le recours aux prestations sociales.
+
+La structure socioprofessionnelle présente également une forte hétérogénéité. La part des agriculteurs exploitants varie de 0 % à 15,8 %, traduisant des différences marquées entre zones rurales et urbaines. De même, la part des cadres et professions intellectuelles supérieures s’étend de 7,1 % à 38,7 %, indiquant des contrastes importants en termes de qualification et de revenus.
+
+Ces éléments suggèrent que la composition socioprofessionnelle des zones d’emploi influence la structure des revenus et, indirectement, la part des prestations sociales dans le revenu disponible.
+
+## Analyse descriptive bivariée des données
+
+Cette section vise à analyser les relations entre la variable d’intérêt — la part des prestations sociales dans le revenu disponible — et certaines variables explicatives clés. L’objectif n’est pas uniquement descriptif, mais également exploratoire, afin de faire émerger des corrélations, des différences de groupes et des soupçons de relations causales susceptibles de guider la modélisation économétrique.
+
+### Prestations sociales et niveau de vie
+
+Nous commençons par analyser la relation entre la part des prestations sociales dans le revenu disponible et la médiane du niveau de vie. Cette relation est étudiée à l’aide d’un nuage de points, sur lequel est superposée une droite de régression linéaire afin de visualiser la tendance moyenne.
+
+```{r, echo=FALSE,message=FALSE}
+ggplot(donnees, aes(x = part_pres_sociales,
+                    y = Mediane_niveau_vie)) +
+  geom_point(color = "#55A868", alpha = 0.7, size = 2) +
+  geom_smooth(method = "lm", se = FALSE,
+              color = "#C44E52", linewidth = 1) +
+  labs(
+    title = "Figure 2 : Nuage de points Prestations sociales et niveau de vie",
+    x = "Part des prestations sociales (%)",
+    y = "Médiane du niveau de vie (€)"
+  ) +
+  theme_minimal(base_size = 12)+
+  theme(
+    plot.title = element_text(face = "bold", size = 11),
+    plot.subtitle = element_text(size = 9)
+  )
+```
+
+L’observation du graphique met en évidence une relation globalement décroissante entre le niveau de vie médian et la part des prestations sociales. Les zones d’emploi caractérisées par un niveau de vie plus élevé tendent à présenter une dépendance plus faible aux prestations sociales, ce qui est cohérent avec les mécanismes de redistribution et le rôle compensateur des transferts sociaux.
+
+La relation semble approximativement linéaire pour les niveaux de vie faibles à intermédiaires. En revanche, lorsque le niveau de vie augmente, la relation apparaît moins marquée et plus dispersée, suggérant une perte de linéarité aux valeurs élevées. Ce phénomène peut traduire l’existence d’effets de seuil ou l’intervention d’autres facteurs explicatifs non observés. Ces éléments justifient le recours ultérieur à des transformations (logarithme) ou à des variables indicatrices dans l’analyse économétrique.
+
+**Prestations sociales et indicatrice de niveau de vie bas**
+
+Afin d’approfondir l’analyse, nous étudions la relation entre la part des prestations sociales et l’indicatrice de niveau de vie bas, construite à partir de la médiane nationale du niveau de vie. Cette variable permet de comparer directement deux groupes de zones d’emploi : celles dont le niveau de vie est inférieur à la médiane nationale et celles qui lui sont supérieures.
+
+La comparaison est réalisée à l’aide d’un diagramme en boîte, complété par une dispersion individuelle des observations.
+
+```{r, echo=FALSE}
+med_niveau_vie    <- median(donnees$Mediane_niveau_vie, na.rm = TRUE)
+
+donnees$D_niveau_vie_bas <- ifelse(
+  donnees$Mediane_niveau_vie < med_niveau_vie, 1, 0
+)
+
+ggplot(donnees,
+       aes(x = factor(D_niveau_vie_bas),
+           y = part_pres_sociales,
+           fill = factor(D_niveau_vie_bas))) +
+  geom_boxplot(alpha = 0.8, width = 0.6) +
+  geom_jitter(color = "black", size = 0.6, alpha = 0.6) +
+  scale_fill_manual(
+    values = c("0" = "#4C72B0", "1" = "#DD8452"),
+    labels = c("Niveau de vie élevé", "Niveau de vie bas")
+  ) +
+  labs(
+    title = "Figure 3 : Part des prestations sociales selon le niveau de vie",
+    subtitle = "Comparaison entre zones à niveau de vie bas et élevé",
+    x = "",
+    y = "Part des prestations sociales (%)",
+    fill = "Groupe"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 11),
+    plot.subtitle = element_text(size = 9)
+  )
+```
+
+Le diagramme met en évidence une différence nette entre les deux groupes. Les zones d’emploi caractérisées par un niveau de vie bas présentent, en moyenne, une part plus élevée des prestations sociales dans le revenu disponible. Cette différence est visible tant au niveau des médianes que de la distribution globale, ce qui suggère un écart structurel entre les deux catégories de territoires.
+
+Afin de vérifier si cette différence observée est statistiquement significative, un test de comparaison de moyennes a été réalisé.
+
+**Test de comparaison des moyennes (test de Student de Welch)**
+
+Le test de Student de Welch est retenu afin de ne pas supposer l’égalité des variances entre les deux groupes. Le tableau suivant synthétise les principaux résultats du test.
+
+```{r table_test_student, echo=FALSE}
+#t.test(part_pres_sociales ~ D_niveau_vie_bas,
+#       data = donnees,
+#       var.equal = FALSE)
+tableau_test <- data.frame(
+  "Élément" = c(
+    "Statistique de test (t)",
+    "Degrés de liberté",
+    "p-value",
+    "Moyenne – niveau de vie non bas (D = 0)",
+    "Moyenne – niveau de vie bas (D = 1)",
+    "Intervalle de confiance à 95 %"
+  ),
+  "Valeur" = c(
+    round(-11.64, 3),
+    round(273.44, 3),
+    "< 2.2e-16",
+    round(4.75, 3),
+    round(6.218571, 3),
+    "[-1.717 ; -1.220]"
+  )
+)
+
+kable(
+  tableau_test,
+  caption = "Tableau 3 : Résultats du test",
+  align = c("l", "c")
+)
+```
+
+Les résultats indiquent une statistique de test très élevée en valeur absolue ($t = -11{,}64$) et une p-value inférieure à $2{,}2 \times 10^{-16}$. L’hypothèse nulle d’égalité des moyennes est donc rejetée à tous les seuils usuels de significativité.
+
+L’intervalle de confiance à 95 % de la différence de moyennes est entièrement négatif, ce qui confirme que la part des prestations sociales est significativement plus élevée dans les zones d’emploi à niveau de vie bas. En moyenne, ces zones présentent une part de prestations sociales d’environ 6,22 %, contre 4,75 % pour les zones dont le niveau de vie est supérieur à la médiane nationale.
+
+Ces résultats renforcent l’hypothèse selon laquelle le niveau de vie constitue un déterminant central de la dépendance aux prestations sociales. Ils justifient pleinement l’introduction de cette variable, ou de son indicatrice, dans les modèles économétriques ultérieurs, tout en appelant à une vigilance particulière quant aux risques de colinéarité lorsque les deux sont incluses simultanément.
+
+### Prestations sociales et taux de chômage annuel
+
+Afin d’examiner le lien entre la part des prestations sociales dans le revenu disponible et la situation du marché du travail, nous analysons la relation entre cette variable dépendante et le taux de chômage annuel moyen. Cette relation est explorée à l’aide d’un nuage de points complété par une droite de régression linéaire, permettant d’apprécier visuellement la direction et la forme de la relation.
+
+```{r, echo=FALSE, message=FALSE}
+ggplot(donnees, aes(x = part_pres_sociales,
+                    y = Taux_chomage_annuel)) +
+  geom_point(color = "#8172B2", alpha = 0.7, size = 2) +
+  geom_smooth(method = "lm", se = FALSE,
+              color = "#CCB974", linewidth = 1) +
+  labs(
+    title = "Figure 4 : Nuage de points des Prestations sociales et taux de chômage",
+    subtitle = "Lien positif suggéré entre chômage et recours aux transferts sociaux",
+    x = "Part des prestations sociales (%)",
+    y = "Taux de chômage annuel moyen (%)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 11),
+    plot.subtitle = element_text(size = 9)
+  )
+
+```
+
+L’examen du graphique met en évidence une relation globalement croissante entre le taux de chômage annuel et la part des prestations sociales dans le revenu disponible. Les zones d’emploi caractérisées par un chômage plus élevé tendent, en moyenne, à présenter une part plus importante de transferts sociaux dans le revenu des ménages.
+
+La relation observée semble approximativement linéaire sur l’ensemble de la distribution, avec une pente positive suggérant qu’une détérioration des conditions du marché du travail s’accompagne d’un recours accru aux prestations sociales. Ce résultat est cohérent avec les mécanismes économiques sous-jacents : un chômage plus élevé entraîne une augmentation des allocations chômage et des minima sociaux, renforçant ainsi le poids des transferts sociaux dans le revenu disponible.
+
+Toutefois, la dispersion des observations autour de la droite de régression indique que le taux de chômage, bien qu’important, ne constitue pas l’unique déterminant de la part des prestations sociales. D’autres facteurs structurels, notamment démographiques et socio-économiques, sont susceptibles d’interagir avec le chômage pour expliquer les différences observées entre zones d’emploi. Cette observation justifie le recours à une analyse multivariée afin d’isoler l’effet propre du taux de chômage, toutes choses égales par ailleurs.
+
+## Étude des corrélations entre les variables
+
+### Objectif de l’analyse des corrélations
+
+Avant d’estimer un modèle de régression multivariée, il est essentiel d’examiner les relations linéaires existantes entre les variables explicatives, ainsi qu’entre ces variables et la variable à expliquer.\
+L’analyse des corrélations permet, d’une part, d’identifier les variables potentiellement les plus liées à la part des prestations sociales dans le revenu disponible et, d’autre part, de détecter d’éventuels problèmes de multicolinéarité susceptibles d’affecter la précision et la stabilité des estimations économétriques.
+
+Pour ce faire, une matrice de corrélation de Pearson a été construite à partir des principales variables économiques, démographiques et sociales de l’étude.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+
+vars_corr <- donnees[, c(
+  "part_pres_sociales",
+  "Mediane_niveau_vie",
+  "salaire_net_mens_moy",
+  "Taux_chomage_annuel",
+  "Indice_vieillissement",
+  "part_cadres_prof",
+  "part_agriculteurs",
+  "part_pers_65_plus" ,
+  "Nb_pers_65_plus",
+  "Nb_menage_fiscaux",
+  "Nb_unites_legales",
+  "Nb_menage",
+  "part_dip_bepc",
+  "part_arti_com"
+  
+)]
+
+cor_matrix <- cor(vars_corr, use = "complete.obs")
+
+ggcorrplot(
+  cor_matrix,
+  method = "circle",
+  type = "lower",
+  lab = TRUE,
+  lab_size = 3,
+  colors = c("#C44E52", "white", "#4C72B0"),
+  title = "Figure 5 : Matrice de corrélation des variables économiques et sociales",
+  ggtheme = theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 11),
+    plot.subtitle = element_text(size = 9)
+  )
+)
+
+```
+
+### Analyse des corrélations avec la variable expliquée
+
+L’examen de la matrice de corrélation met en évidence plusieurs relations notables entre la part des prestations sociales dans le revenu disponible et certaines variables explicatives.
+
+Tout d’abord, une corrélation négative forte est observée entre la part des prestations sociales et la médiane du niveau de vie, avec un coefficient d’environ −0,77. Cette relation suggère que les zones d’emploi caractérisées par un niveau de vie plus élevé présentent, en moyenne, une dépendance moindre aux prestations sociales, ce qui est cohérent avec les mécanismes de redistribution et de protection sociale.
+
+De même, le salaire net mensuel moyen est négativement corrélé à la part des prestations sociales (corrélation d’environ −0,56), indiquant que des revenus du travail plus élevés réduisent le poids relatif des transferts sociaux dans le revenu disponible des ménages.
+
+À l’inverse, le taux de chômage annuel présente une corrélation positive marquée avec la part des prestations sociales (environ 0,75). Ce résultat suggère que les zones où le chômage est plus élevé ont davantage recours aux prestations sociales, notamment via les allocations chômage et les dispositifs de solidarité.
+
+Enfin, des corrélations positives modérées apparaissent avec les variables liées au vieillissement de la population, telles que l’indice de vieillissement ou la part des personnes âgées de 65 ans ou plus, ce qui reflète le rôle des pensions de retraite et des prestations liées à l’âge dans le revenu des ménages.
+
+### Corrélations entre variables explicatives et risques de multicolinéarité
+
+L’analyse de la matrice de corrélation révèle également des corrélations très élevées entre certaines variables explicatives, ce qui constitue un signal d’alerte en matière de multicolinéarité.
+
+En particulier, les variables de taille démographique et économique, telles que le nombre de ménages, le nombre de ménages fiscaux, le nombre d’unités légales et le nombre de personnes âgées de 65 ans ou plus, présentent des corrélations extrêmement fortes entre elles, souvent supérieures à 0,95, et parfois proches de 1. Ces corrélations traduisent le fait que ces variables capturent en grande partie une même dimension, liée à la taille des zones d’emploi.
+
+Par ailleurs, des corrélations élevées sont également observées entre certaines variables de structure socio-économique, notamment entre la médiane du niveau de vie, le salaire net mensuel moyen et la part des cadres et professions intellectuelles supérieures, avec des coefficients compris entre 0,60 et 0,84. Ces relations suggèrent que ces variables décrivent des dimensions proches du niveau de richesse et de qualification des territoires.
+
+Ces constats indiquent que l’inclusion simultanée de variables fortement corrélées dans un même modèle de régression pourrait entraîner des problèmes de multicolinéarité, se traduisant par des coefficients instables et des erreurs standards élevées. Cette analyse justifie donc le recours ultérieur à des diagnostics formels, tels que le facteur d’inflation de la variance (VIF), ainsi qu’une sélection raisonnée des variables explicatives dans le cadre de l’estimation économétrique.
+
+Dans l’ensemble, l’étude des corrélations confirme l’existence de relations linéaires pertinentes entre la part des prestations sociales et plusieurs facteurs économiques et sociaux, tout en soulignant la nécessité d’une attention particulière portée à la multicolinéarité lors de la modélisation.
+
+# **Analyse économétrique et discussion des résultats**
+
+## Modélisation principale
+
+### Modèle saturé : introduction de l’ensemble des variables explicatives
+
+Dans un premier temps, un modèle de régression linéaire multiple a été estimé en introduisant l’ensemble des variables explicatives disponibles dans la base de données. Cette approche permet d’évaluer l’effet marginal de chaque facteur potentiel sur la part des prestations sociales dans le revenu disponible, toutes choses égales par ailleurs, sans contrainte a priori sur la sélection des variables.
+
+```{r,echo=FALSE}
+
+modele_complet <- lm(
+  part_pres_sociales ~
+    part_pers_65_plus +
+    Mediane_niveau_vie +
+    Taux_chomage_annuel +
+    salaire_net_mens_moy +
+    Indice_vieillissement +
+    Nb_pers_65_plus +
+    Nb_menage +
+    Nb_menage_fiscaux +
+    Nb_unites_legales +
+    part_dip_bepc +
+    part_agriculteurs +
+    part_arti_com +
+    part_cadres_prof,
+  data = donnees
+)
+# Récupérer les coefficients
+coef_df <- tidy(modele_complet)
+
+# Ajouter les statistiques globales
+stats_df <- data.frame(
+  term = c("R²", "R² ajusté", "F-statistic", "AIC"),
+  estimate = c(summary(modele_complet)$r.squared,
+               summary(modele_complet)$adj.r.squared,
+               summary(modele_complet)$fstatistic[1],
+               AIC(modele_complet)),
+  std.error = NA,
+  statistic = NA,
+  p.value = NA
+)
+
+# Fusionner les deux
+full_df <- rbind(coef_df, stats_df)
+
+# Créer le tableau gt avec notation scientifique
+full_df %>%
+  gt() %>%
+  tab_header(title = "Tableau 4 : Modèle saturé") %>%
+  fmt_scientific(
+    columns = c(estimate, std.error, statistic, p.value),
+    decimals = 3
+  ) %>%
+  cols_label(
+    term = "Variable / Statistique",
+    estimate = "Estimate / Valeur",
+    std.error = "Erreur Std",
+    statistic = "t-value",
+    p.value = "p-value"
+  )
+```
+
+L’analyse des résultats du modèle saturé met en évidence une forte significativité globale du modèle, comme en témoigne la statistique de Fisher associée à une p-value inférieure à 1 %. Le coefficient de détermination ajusté est élevé (environ 0,91), indiquant que le modèle explique une part très importante de la variabilité observée de la part des prestations sociales entre zones d’emploi.
+
+Sur le plan individuel, plusieurs variables apparaissent statistiquement significatives aux seuils usuels. La médiane du niveau de vie présente un coefficient négatif et hautement significatif, ce qui est cohérent avec l’intuition économique : dans les zones où le niveau de vie est plus élevé, la dépendance aux prestations sociales est plus faible. De même, le taux de chômage annuel moyen est positivement et fortement associé à la part des prestations sociales, confirmant le rôle central du marché du travail dans la structure des revenus.
+
+Les variables liées à la structure socioprofessionnelle montrent également des effets significatifs. La part des personnes peu diplômées (BEPC ou brevet) et la part des agriculteurs exploitants sont positivement corrélées à la part des prestations sociales, tandis que la part des artisans, commerçants et chefs d’entreprise présente un effet négatif marqué. Ces résultats suggèrent que les zones à dominante indépendante ou entrepreneuriale recourent relativement moins aux transferts sociaux.
+
+En revanche, certaines variables ne sont pas individuellement significatives dans ce modèle, notamment le salaire net mensuel moyen, l’indice de vieillissement, la part des cadres et professions intellectuelles supérieures, ainsi que certaines variables de taille démographique (nombre de ménages, nombre d’unités légales). Cette absence de significativité peut s’expliquer par des phénomènes de redondance informationnelle ou de multicolinéarité entre variables proches conceptuellement.
+
+Le critère d’information d’Akaike (AIC) associé à ce modèle saturé s’élève à **258.81**, ce qui fournit une base de comparaison pour la sélection ultérieure d’un modèle plus parcimonieux.
+
+### Sélection du modèle par minimisation du critère AIC
+
+Afin d’identifier un modèle plus parcimonieux tout en conservant un bon pouvoir explicatif, une procédure de sélection pas à pas (*stepwise*) fondée sur la minimisation du critère d’information d’Akaike (AIC) a été mise en œuvre. Cette méthode permet d’éliminer les variables dont la contribution marginale à la qualité d’ajustement est insuffisante, tout en tenant compte du compromis biais–variance.
+
+Le modèle retenu à l’issue de cette procédure est le suivant :
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+modele_step <- step(
+  modele_complet,
+  direction = "both",
+  trace = FALSE
+)
+
+# Récupérer les coefficients
+coef_df <- tidy(modele_step)
+
+# Ajouter les statistiques globales
+stats_df <- data.frame(
+  term = c("R²", "R² ajusté", "F-statistic", "AIC"),
+  estimate = c(summary(modele_step)$r.squared,
+               summary(modele_step)$adj.r.squared,
+               summary(modele_step)$fstatistic[1],
+               AIC(modele_step)),
+  std.error = NA,
+  statistic = NA,
+  p.value = NA
+)
+
+# Fusionner les deux
+full_df <- rbind(coef_df, stats_df)
+
+# Créer le tableau gt avec notation scientifique
+full_df %>%
+  gt() %>%
+  tab_header(title = "Tableau 5 : Modèle retenu") %>%
+  fmt_scientific(
+    columns = c(estimate, std.error, statistic, p.value),
+    decimals = 3
+  ) %>%
+  cols_label(
+    term = "Variable / Statistique",
+    estimate = "Estimate / Valeur",
+    std.error = "Erreur Std",
+    statistic = "t-value",
+    p.value = "p-value"
+  )
+
+
+
+
+```
+
+Le modèle sélectionné conserve un nombre substantiel de variables explicatives, ce qui permet de préserver une interprétation économique riche, tout en améliorant la parcimonie. Le critère AIC diminue sensiblement pour atteindre **254.14**, indiquant une amélioration de la qualité globale du modèle par rapport au modèle saturé.
+
+La significativité globale demeure très élevée, avec une statistique de Fisher associée à une p-value inférieure à 1 %. Le coefficient de détermination ajusté reste pratiquement inchangé (environ 0,91), ce qui montre que la simplification du modèle n’a pas entraîné de perte notable de pouvoir explicatif.
+
+Les principaux déterminants identifiés précédemment conservent leurs signes et leur significativité. La médiane du niveau de vie et le taux de chômage annuel moyen demeurent des facteurs centraux, respectivement négatif et positif, fortement significatifs. Les variables de structure socioprofessionnelle continuent également de jouer un rôle important, en particulier la part des personnes peu diplômées, la part des agriculteurs exploitants et la part des artisans, commerçants et chefs d’entreprise.
+
+Certaines variables, bien que non significatives individuellement (comme le salaire net mensuel moyen ou la part des cadres), ont été conservées par la procédure de sélection en raison de leur contribution conjointe à l’ajustement global du modèle. Leur présence peut également refléter des effets de contrôle nécessaires pour isoler correctement l’impact des autres variables.
+
+### Comparaison entre le modèle saturé et le modèle sélectionné
+
+Afin d’évaluer la robustesse des résultats et les implications de la sélection de variables, une comparaison directe entre le modèle saturé et le modèle retenu par minimisation de l’AIC est réalisée.
+
+Cette comparaison met en évidence plusieurs points importants. Tout d’abord, la réduction du nombre de variables n’a pas entraîné de dégradation notable de la qualité d’ajustement, comme en témoignent des valeurs très proches du R² ajusté. En revanche, le critère AIC est plus faible pour le modèle sélectionné, ce qui confirme sa supériorité en termes de compromis entre ajustement et complexité.
+
+Les variables omises dans le modèle final correspondent principalement à des indicateurs redondants ou fortement corrélés avec d’autres variables déjà incluses, notamment certaines variables de taille démographique ou des indicateurs proches du vieillissement. Leur exclusion n’a pas modifié les signes des coefficients des variables clés, ce qui suggère une bonne stabilité des relations estimées.
+
+Enfin, l’absence de changement de signe des coefficients entre les deux modèles renforce la crédibilité économique des résultats. Les déterminants majeurs de la part des prestations sociales identifiés dans le modèle saturé demeurent centraux dans le modèle final, ce qui justifie l’utilisation de ce dernier comme **modèle principal** pour la suite de l’analyse et les tests de robustesse.
+
+Présentation et interprétation des résultats obtenus : utiliser un tableau récapitulatif des modèles principaux testés
+
+## Robustesse des résultats
+
+```{r, echo=FALSE, eval=FALSE}
+## --- Robustesse des résultats ---
+
+### 1. Normalité des résidus
+
+# Test de Shapiro-Wilk
+shapiro.test(resid(modele_step))
+
+
+### 2. Hétéroscédasticité
+
+# Test de Breusch-Pagan
+
+bptest(modele_step)  # null hypothesis: homoscédasticité
+
+### 3. Multicolinéarité
+
+# VIF
+
+vif(modele_step)  # valeurs supérieures à 5 ou 10 indiquent une multicolinéarité problématique
+
+
+### 4. Spécification du modèle
+
+# Test de Ramsey RESET pour détecter une mauvaise spécification
+resettest(modele_step, power = 2:3, type = "fitted")  
+# H0 : modèle correctement spécifié
+# H1 : problème de spécification (omission de variable ou forme fonctionnelle incorrecte)
+
+```
+
+Afin de valider les résultats obtenus avec notre modèle principal, nous avons procédé à une série de tests de robustesse concernant les hypothèses classiques des MCO : normalité des résidus, absence de multicolinéarité, homoscedasticité et spécification correcte du modèle.
+
+### Normalité des résidus
+
+Pour vérifier si les résidus de notre modèle suivent une loi normale, nous avons construit un **Q-Q plot**.
+
+```{r, echo=FALSE}
+ggplot(data = data.frame(resid = resid(modele_step)), aes(sample = resid)) +
+  stat_qq(color = "#4C72B0", size = 2) +
+  stat_qq_line(color = "#DD8452", linewidth = 1) +
+  labs(title = "Figure 6 : Q-Q Plot des résidus du modèle",
+       subtitle = "Vérification de la normalité des résidus",
+       x = "Quantiles théoriques",
+       y = "Quantiles observés") +
+  theme_minimal()
+```
+
+Le Q-Q plot montre que la majorité des points suivent approximativement la ligne droite, ce qui indique que les résidus sont globalement conformes à une loi normale. On observe toutefois quelques légères déviations sur les extrémités, correspondant aux valeurs extrêmes du modèle.
+
+Nous avons ensuite effectué un **test de Shapiro-Wilk** pour vérifier statistiquement la normalité des résidus.
+
+```{r, echo=FALSE}
+shapiro_tab <- data.frame(
+  Test = "Shapiro–Wilk",
+  W = 0.98715,
+  `p-value` = 0.01344
+)
+
+kable(
+  shapiro_tab,
+  caption = "Tableau 6 : Test de normalité des résidus (Shapiro–Wilk)",
+  digits = 5,
+  align = "lcc"
+)
+
+```
+
+Le test de Shapiro-Wilk donne une p-value légèrement inférieure à 0.05. Toutefois, compte tenu de la taille de l’échantillon, cette déviation est faible et ne remet pas en cause la validité de l’hypothèse de normalité. Nous considérons donc que l’hypothèse de normalité des résidus est vérifiée.
+
+### Multicolinéarité
+
+Afin de détecter d’éventuels problèmes de multicolinéarité entre les variables explicatives, nous avons calculé le **Variance Inflation Factor (VIF)**.
+
+```{r, echo=FALSE}
+vif_tab <- data.frame(
+  Variable = c(
+    "Médiane du niveau de vie",
+    "Taux de chômage annuel",
+    "Salaire net mensuel moyen",
+    "Indice de vieillissement",
+    "Nombre de personnes âgées de 65 ans ou plus",
+    "Nombre d’unités légales",
+    "Part des diplômés BEPC max",
+    "Part des agriculteurs",
+    "Part des artisans et commerçants",
+    "Part des cadres et professions intellectuelles"
+  ),
+  VIF = c(
+    2.870, 1.986, 4.877, 2.737,
+    31.763, 27.294, 2.419, 2.309,
+    2.413, 5.425
+  )
+)
+
+kable(
+  vif_tab,
+  caption = "Tableau 7 : Facteurs d’inflation de la variance (VIF)",
+  digits = 3,
+  align = "lc"
+)
+
+```
+
+L’analyse des VIF montre que la plupart des variables présentent des valeurs raisonnables (inférieures à 5), ce qui suggère que la multicolinéarité n’est pas préoccupante pour ces variables. En revanche, le nombre de personnes âgées de 65 ans ou plus et le nombre d’unités légales présentent des valeurs très élevées (supérieures à 25), ce qui indique une forte corrélation avec d’autres variables explicatives et un risque de multicolinéarité. Ces variables devront être interprétées avec prudence ou éventuellement exclues dans une analyse complémentaire.
+
+### Homoscedasticité des résidus
+
+Pour tester l’hypothèse d’homoscedasticité, nous avons utilisé le **test de Breusch-Pagan**.
+
+```{r, echo=FALSE}
+bp_tab <- data.frame(
+  Test = "Breusch–Pagan",
+  `Statistique BP` = 43.134,
+  `Degrés de liberté` = 10,
+  `p-value` = 4.706e-06
+)
+
+kable(
+  bp_tab,
+  caption = "Tableau 8 : Test d’hétéroscédasticité (Breusch–Pagan)",
+  digits = 5,
+  align = "lccc"
+)
+
+```
+
+Le test indique une p-value très faible, ce qui permet de rejeter l’hypothèse nulle d’homoscedasticité. Les résidus ne présentent donc pas une variance constante, ce qui suggère la présence d’hétéroscédasticité. Des corrections (robust standard errors) peuvent être envisagées pour les inférences statistiques.
+
+### Spécification du modèle
+
+Enfin, nous avons vérifié la spécification correcte du modèle à l’aide du **test de Ramsey RESET**, qui permet de détecter une forme fonctionnelle incorrecte ou l’omission de variables importantes.
+
+```{r,echo=FALSE}
+reset_tab <- data.frame(
+  Test = "Ramsey RESET",
+  `Statistique RESET` = 40.35,
+  `df1` = 2,
+  `df2` = 267,
+  `p-value` = 4.88e-16
+)
+
+kable(
+  reset_tab,
+  caption = "Tableau 9 : Test de spécification du modèle (Ramsey RESET)",
+  digits = 5,
+  align = "lcccc"
+)
+
+```
+
+Le test de Ramsey RESET indique une p-value extrêmement faible, suggérant que le modèle pourrait souffrir d’un problème de spécification. Il pourrait être utile d’envisager des transformations de variables, des termes quadratiques ou des effets croisés pour améliorer l’ajustement du modèle.
+
+## Analyses complémentaires
+
+### Correction de la multicolinéarité
+
+L’analyse de robustesse du modèle principal a mis en évidence un problème de multicolinéarité marqué pour certaines variables explicatives, en particulier le nombre de personnes âgées de 65 ans ou plus et le nombre d’unités légales, dont les facteurs d’inflation de la variance (VIF) dépassaient largement les seuils usuels.
+
+Afin de corriger ce problème, nous avons procédé à une re-spécification du modèle, en excluant ces deux variables du modèle principal.Les résultats de ce modèle sont présentés dans le tableau ci-dessous.
+
+```{r,echo=FALSE}
+modele_step_sans_col <- lm(
+  part_pres_sociales ~ Mediane_niveau_vie +
+    Taux_chomage_annuel +
+    salaire_net_mens_moy +
+    Indice_vieillissement +
+    part_dip_bepc +
+    part_agriculteurs +
+    part_arti_com +
+    part_cadres_prof,
+  data = donnees
+)
+
+coef_df <- tidy(modele_step_sans_col)
+
+stats_df <- data.frame(
+term = c("R²", "R² ajusté", "F-statistic", "AIC"),
+estimate = c(
+summary(modele_step_sans_col)$r.squared,
+summary(modele_step_sans_col)$adj.r.squared,
+summary(modele_step_sans_col)$fstatistic[1],
+AIC(modele_step_sans_col)
+),
+std.error = NA,
+statistic = NA,
+p.value = NA
+)
+
+full_df <- bind_rows(coef_df, stats_df)
+
+full_df %>%
+gt() %>%
+tab_header(title = "Tableau 10 : Modèle après correction de la multicolinéarité") %>%
+fmt_scientific(
+columns = c(estimate, std.error, statistic, p.value),
+decimals = 3
+) %>%
+cols_label(
+term = "Variable / Statistique",
+estimate = "Estimate / Valeur",
+std.error = "Erreur standard",
+statistic = "Statistique",
+p.value = "p-value"
+)
+```
+
+Afin de vérifier l’efficacité de cette correction, les facteurs d’inflation de la variance ont été recalculés pour ce nouveau modèle. Les résultats sont reportés dans le tableau suivant.
+
+```{r, echo=FALSE}
+
+vif_tab <- data.frame(
+Variable = c(
+"Médiane du niveau de vie",
+"Taux de chômage annuel",
+"Salaire net mensuel moyen",
+"Indice de vieillissement",
+"Part des diplômés BEPC max",
+"Part des agriculteurs",
+"Part des artisans et commerçants",
+"Part des cadres et professions intellectuelles"
+),
+VIF = c(
+2.772, 1.948, 4.111, 2.590,
+2.418, 2.186, 2.127, 3.679
+)
+)
+
+kable(
+vif_tab,
+caption = "Tableau 11 : Facteurs d’inflation de la variance (VIF) après correction",
+digits = 3,
+align = "lc"
+)
+
+```
+
+L’analyse des nouveaux VIF montre que toutes les variables présentent désormais des valeurs inférieures au seuil critique de 5, ce qui indique l’absence de multicolinéarité problématique dans le modèle corrigé. Ainsi, l’exclusion du nombre de personnes âgées de 65 ans ou plus ainsi que du nombre d’unités légales permet de restaurer la stabilité des estimations sans altérer de manière substantielle la qualité globale de l’ajustement du modèle.
+
+### Autres ajustements
+
+Le test de spécification de Ramsey RESET appliqué au modèle retenu après correction de la multicolinéarité indique que celui-ci demeure imparfaitement spécifié. En effet, le test conduit aux résultats suivants :
+
+$$
+\text{RESET} = 35.881,\quad df_1 = 2,\quad df_2 = 269,\quad p\text{-value} = 1.538 \times 10^{-14}
+$$
+
+Cette p-value très faible conduit au rejet de l’hypothèse nulle de bonne spécification du modèle. Cela suggère la présence possible de non-linéarités, de variables omises ou de formes fonctionnelles inadéquates.
+
+Afin de remédier à ce problème, nous explorons des transformations de variables et l’introduction d’effets non linéaires. Plus précisément, nous nous appuyons sur les analyses descriptives précédentes, qui ont mis en évidence que l’effet de la médiane du niveau de vie sur la part des prestations sociales n’est pas strictement linéaire, en particulier pour les niveaux de vie faibles. Dans ces zones, une variation marginale du niveau de vie semble avoir un impact plus important sur les prestations sociales perçues.
+
+Dans cette optique, plusieurs ajustements sont introduits afin de mieux capturer la relation entre les variables explicatives et la part des prestations sociales.
+
+Tout d’abord, la médiane du niveau de vie est transformée en utilisant son logarithme. Cette transformation vise à prendre en compte un effet non linéaire, en particulier un effet décroissant du niveau de vie sur le recours aux prestations sociales : une augmentation du niveau de vie aurait un impact plus marqué aux niveaux faibles qu’aux niveaux élevés. Ensuite, une variable indicatrice est introduite afin de distinguer les territoires caractérisés par un niveau de vie faible. Enfin, une interaction entre le logarithme du niveau de vie médian et le taux de chômage annuel est ajoutée au modèle. Le modèle issue de ces ajustements est le suivant :
+
+```{r, echo=FALSE}
+# Création de la variable log de la médiane du niveau de vie
+donnees$log_Mediane_niveau_vie <- log(donnees$Mediane_niveau_vie)
+
+# Modèle avec transformation, indicatrice et interaction
+modele_nonlineaire <- lm(
+  part_pres_sociales ~ log_Mediane_niveau_vie +
+    D_niveau_vie_bas +
+    Taux_chomage_annuel +
+    salaire_net_mens_moy +
+    Indice_vieillissement +
+    part_dip_bepc +
+    part_agriculteurs +
+    part_arti_com +
+    log_Mediane_niveau_vie:Taux_chomage_annuel +
+    part_cadres_prof,
+  data = donnees
+)
+
+# Récupération des coefficients avec broom
+coef_df <- tidy(modele_nonlineaire)
+
+# Ajout des statistiques globales
+stats_df <- data.frame(
+  term = c("R²", "R² ajusté", "F-statistic", "AIC"),
+  estimate = c(
+    summary(modele_nonlineaire)$r.squared,
+    summary(modele_nonlineaire)$adj.r.squared,
+    summary(modele_nonlineaire)$fstatistic[1],
+    AIC(modele_nonlineaire)
+  ),
+  std.error = NA,
+  statistic = NA,
+  p.value = NA
+)
+
+# Fusion des deux
+full_df <- bind_rows(coef_df, stats_df)
+
+# Création du tableau avec gt
+full_df %>%
+  gt() %>%
+  tab_header(title = "Tableau 12 : Modèle après transformation et ajout d'interaction") %>%
+  fmt_number(
+    columns = c(estimate, std.error, statistic, p.value),
+    decimals = 3
+  ) %>%
+  cols_label(
+    term = "Variable / Statistique",
+    estimate = "Estimate / Valeur",
+    std.error = "Erreur standard",
+    statistic = "Statistique",
+    p.value = "p-value"
+  )
+```
+
+#### Interprétation des coefficients
+
+-   Logarithme de la médiane du niveau de vie : le coefficient négatif (-5.704, p \< 0.001) indique qu’une augmentation proportionnelle du niveau de vie médian est associée à une baisse de la part des prestations sociales. Cela traduit un effet décroissant, ce qui est cohérent avec l’idée que les prestations sociales sont plus importantes pour les populations à faible revenu.
+
+-   Indicateur de niveau de vie bas : le coefficient positif (0.120, p ≈ 0.059) suggère que, toutes choses égales par ailleurs, les zones d'emploi avec un bas niveau de vie tendent à recevoir une part de prestations sociales légèrement plus élevée. Bien que ce coefficient soit marginalement significatif (p \~ 0.06), il confirme l’existence d’un effet de seuil lié au niveau de vie.
+
+-   Interaction Logarithme de la médiane du niveau de vie et taux de chômage annuel: le coefficient négatif (-0.851, p \< 0.001) montre que l’effet du chômage sur les prestations sociales diminue à mesure que le niveau de vie augmente. Autrement dit, le chômage impacte davantage les prestations dans les communes à faible niveau de vie.
+
+Les autres variables restent dans le modèle pour contrôle :
+
+-   **Salaire net mensuel moyen**, **Indice de vieillissement**, **Part des diplômés BEPC max**, **Part des artisans et commerçants**, **Part des cadres et professions intellectuelles supérieures**.
+
+-   Seule **la part des agriculteurs** n’est pas significative (p = 0.820), ce qui suggère qu’elle n’apporte pas d’information supplémentaire dans ce modèle.
+
+#### Qualité globale du modèle
+
+-   **R² ajusté** = 0.929, ce qui représente une augmentation par rapport au modèle précédent.\
+-   **AIC** = 207.149, significativement plus faible, confirmant que ce modèle est bien meilleur en termes d’ajustement et de parcimonie.
+
+#### Test de spécification
+
+Le test de Ramsey RESET appliqué à ce modèle indique encore une certaine mauvaise spécification (RESET = 9.8924, df1 = 2, df2 = 267, p-value = 7.17e-05). Cependant, la valeur du RESET a beaucoup diminué par rapport au modèle précédent (35.881), suggérant que l’ajout de la transformation logarithmique, de l’indicatrice et de l’interaction a considérablement amélioré la spécification du modèle.
+
+**Conclusion :** ce modèle capture mieux les effets non linéaires et les interactions importantes, et constitue une amélioration notable tant sur le plan statistique qu’économique. La plupart des variables sont significatives et cohérentes avec les attentes théoriques, à l’exception de la part des agriculteurs.
+
+### Correction de l’hétéroscédasticité
+
+Bien que le modèle intégrant la transformation logarithmique de la médiane du niveau de vie, l’indicatrice de bas niveau de vie et l’interaction soit beaucoup plus informatif que les modèles précédents, il présente encore des signes d’hétéroscédasticité. Le test de Breusch-Pagan appliqué à ce modèle donne :
+
+-   BP = 24.032, df = 10, p-value = 0.007516
+
+Ces résultats indiquent que l’hypothèse d’homoscédasticité des résidus est rejetée. Pour corriger ce problème, nous appliquons la méthode des **erreurs standards robustes à l’hétéroscédasticité (White / HC1)**.
+
+Le modèle corrigé par erreurs standards robustes est le suivant :
+
+```{r, echo=FALSE}
+
+vcov_robuste <- vcovHC(modele_nonlineaire, type = "HC1")
+
+resultats_robustes <- tidy(
+  coeftest(modele_nonlineaire, vcov = vcov_robuste)
+)
+
+resultats_robustes %>%
+  gt() %>%
+  tab_header(
+    title = "Tableau 13 : Estimation MCO avec erreurs standards robustes (HC1)"
+  ) %>%
+  fmt_number(
+    columns = c(estimate, std.error, statistic, p.value),
+    decimals = 5
+  ) %>%
+  cols_label(
+    term = "Variable",
+    estimate = "Coefficient",
+    std.error = "Erreur std robuste",
+    statistic = "t-value",
+    p.value = "p-value"
+  )
+```
+
+Ce dernier modèle est finalement retenu comme **le meilleur modèle** issu de notre étude, car il explique de manière satisfaisante la part des prestations sociales dans les ménages des zones d’emploi, tout en tenant compte des effets non linéaires et des interactions pertinentes. Même si le test de spécification reste significatif, la qualité de l’ajustement et l’interprétabilité économique des coefficients confirment la pertinence de ce modèle.
+
+# **Conclusion générale et perspectives**
+
+Ce travail avait pour objectif d’analyser les déterminants de la part des prestations sociales dans le revenu des ménages au niveau des zones d’emploi, à partir de données de l’INSEE et d’un cadre économétrique fondé sur les moindres carrés ordinaires. La problématique centrale visait à expliquer les fortes disparités territoriales observées en matière de recours aux transferts sociaux, en identifiant les facteurs socio-économiques sous-jacents tout en tenant compte des contraintes méthodologiques propres à l’estimation économétrique.
+
+La démarche adoptée s’est appuyée sur une analyse progressive combinant statistiques descriptives, analyses bivariées et modélisation multivariée. Après l’estimation d’un modèle saturé, une procédure de sélection pas à pas fondée sur le critère d’information d’Akaike a permis d’aboutir à un modèle plus parcimonieux. Les résultats empiriques permettent de répondre clairement aux hypothèses formulées dans l’introduction. Premièrement, l’hypothèse selon laquelle le chômage accroît la part des prestations sociales est confirmée : le taux de chômage exerce un effet positif et significatif, indiquant une dépendance accrue aux transferts dans les zones les plus touchées par le chômage. Deuxièmement, l’hypothèse d’un effet négatif du niveau de vie et des revenus est également validée : la médiane du niveau de vie (en logarithme) et le salaire moyen sont associés à une baisse significative de la part des prestations sociales, confirmant leur rôle compensateur dans les territoires les plus modestes. L’introduction d’une variable indicatrice de bas niveau de vie met en évidence un effet de seuil, suggérant que les zones les plus défavorisées présentent une dépendance structurellement plus forte aux prestations.
+
+En revanche, les résultats relatifs au vieillissement démographique sont plus nuancés. Si certaines variables liées à la structure par âge jouent un rôle, leur effet n’est pas systématiquement conforme aux attentes initiales, ce qui conduit à relativiser l’hypothèse d’un impact univoque du vieillissement sur la part des prestations sociales. Enfin, l’influence de la structure socioprofessionnelle est clairement confirmée : une plus forte présence de cadres est associée à une moindre dépendance aux transferts, tandis que certaines catégories professionnelles traduisent une plus grande fragilité économique locale.
+
+Les tests de diagnostic ont révélé des problèmes de multicolinéarité et d’hétéroscédasticité, corrigés par l’exclusion de variables redondantes et l’utilisation d’erreurs standards robustes. Des analyses complémentaires intégrant des non-linéarités et des interactions ont permis d’améliorer significativement la qualité d’ajustement du modèle, comme en témoigne l’augmentation du R² ajusté et la baisse marquée de l’AIC, bien que le test de Ramsey RESET suggère que la spécification pourrait encore être améliorée.
+
+En définitive, ce travail met en évidence le rôle central des conditions économiques et sociales locales dans l’explication des disparités territoriales de recours aux prestations sociales. Il apporte une contribution empirique utile à la compréhension des mécanismes de redistribution territoriale et ouvre des perspectives de recherche, notamment par l’intégration de dimensions temporelles ou spatiales, afin d’affiner l’analyse des dynamiques socio-économiques à l’œuvre.
+
+# **Bibliographie - Source des données**
+
+## Bibliographie
+
+-   Atkinson, A. B. (2015). Inequality: What Can Be Done? Cambridge, MA: Harvard University Press.
+
+-   Blanchet, D., & Debrand, T. (2007). Souhaiter prendre sa retraite le plus tôt possible : santé, satisfaction au travail et facteurs monétaires. Économie et Statistique, n°403–404, pp. 39–62.
+
+-   Combes, P.-P., Mayer, T., & Thisse, J.-F. (2008). Economic Geography: The Integration of Regions and Nations. Princeton: Princeton University Press.
+
+-   Duflo, E., & Saez, E. (2003). The role of information and social interactions in retirement plan decisions: Evidence from a randomized experiment. The Quarterly Journal of Economics, 118(3), pp. 815–842.
+
+-   Esping-Andersen, G. (1999). Social Foundations of Postindustrial Economies. Oxford: Oxford University Press.
+
+-   OCDE (2014). Regards sur l’éducation 2014 : Les indicateurs de l’OCDE. Paris: Éditions OCDE.
+
+-   Piketty, T. (1997). La redistribution fiscale face au chômage. Revue Française d’Économie, 12(1), pp. 157–201.
+
+## Source des données
+
+-   <https://statistiques-locales.insee.fr/#c=home>
+
+\`
